@@ -1,0 +1,32 @@
+﻿@model IEnumerable<SpaceSystem.BL.Domain.Observation>
+
+<table class="table table-hover">
+    <thead>
+    <th>Observation Date</th>
+    <th>Priority</th>
+    <th>Observation Type</th>
+    <th>Name</th>
+    <th>Mass</th>
+    <th>Discover Date</th>
+    <th>Planet Type</th>
+    <th></th>
+    </thead>
+    <tbody>
+    @foreach (var observation in Model)
+    {
+        <tr>
+            <td>@observation.ObservationDate.ToString("dd/MM/yyyy")</td>
+            <td>@observation.Priority</td>
+            <td>@observation.ObservationType</td>
+            <td>@observation.Planet.Name</td>
+            <td>@observation.Planet.Mass</td>
+            <td>@observation.Planet.DiscoverDate.ToString("dd/MM/yyyy")</td>
+            <td>@observation.Planet.PlanetType</td>
+            <td><a asp-controller="Planet" 
+                   asp-action="Details" 
+                   asp-route-planetId="@observation.Planet.PlanetId">Details</a></td>
+        </tr>
+    }
+    </tbody>
+</table>
+

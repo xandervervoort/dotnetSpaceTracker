@@ -1,0 +1,30 @@
+﻿@model IEnumerable<SpaceSystem.BL.Domain.Satellite>
+
+@{
+    ViewBag.Title =  "List of Satellites";
+}
+
+<h2>All Satellites</h2>
+<table class="table table-hover">
+    <thead>
+    <th>Name</th>
+    <th>Operation status</th>
+    <th>Launch date</th>
+    <th>Orbit Period</th>
+    <th></th>
+    </thead>
+    <tbody>
+    @foreach (var satellite in Model)
+    {
+        <tr>
+            <td>@satellite.Name</td>
+            <td>@(satellite.IsOperational ? "opperational" : "inactive")</td>
+            <td>@satellite.LaunchDate.ToString("dd/MM/yyyy")</td>
+            <td>@(satellite.OrbitPeriod.HasValue ? satellite.OrbitPeriod : "unknown")</td>
+            <td><a asp-controller="Satellite" 
+                   asp-action="Details" 
+                   asp-route-satelliteId="@satellite.SatelliteId">Details</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

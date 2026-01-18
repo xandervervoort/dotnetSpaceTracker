@@ -1,0 +1,23 @@
+﻿@{
+    ViewBag.Title =  "List of Manufacturers";
+}
+
+<h2>All Manufacturers</h2>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Abbreviation</th>
+            <th>Owner</th>
+            <th>Founding Date</th>
+        </tr>
+    </thead>
+    <tbody id="manufacturersTableBody"></tbody>
+</table>
+
+<button type="button" id="refreshButton" class="btn btn-primary">Refresh manufacturer list</button>
+
+@section Scripts
+{
+    <script src="/js/Manufacturer/index.js" defer></script>
+}

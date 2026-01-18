@@ -1,0 +1,47 @@
+﻿@model NewSatelliteViewModel
+
+@{
+    ViewBag.Title = "Add Satellite";
+}
+
+<h2>Add new Satellite</h2>
+<form asp-controller="Satellite" asp-action="Add" method="post">
+    <div class="mb-3">
+        <label class="form-label" asp-for="Name"></label>
+        <input class="form-control" asp-for="Name" placeholder="Enter Name">
+        <span class="text-danger" asp-validation-for="Name"></span>
+    </div>
+    <div id="operational-status" class="mb-3">
+        <label class="form-label d-block">Operational status</label>
+
+        <div class="form-check form-switch">
+            <input type="checkbox"
+                   class="form-check-input js-operational-switch"
+                   asp-for="IsOperational" />
+            <label class="form-check-label" asp-for="IsOperational">
+                <span class="js-operational-label">inactive</span>
+            </label>
+            <span class="text-danger" asp-validation-for="IsOperational"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="LaunchDate"></label>
+        <input class="form-control"asp-for="LaunchDate" type="text"
+               value="@Model?.LaunchDate.ToString("dd/MM/yyyy")">
+        <span class="text-danger" asp-validation-for="LaunchDate"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="OrbitPeriod"></label>
+        <input class="form-control" type="number" min="0" 
+               asp-for="OrbitPeriod" placeholder="Enter orbit period (Optional)">
+        <span class="text-danger" asp-validation-for="OrbitPeriod"></span>
+    </div>
+    
+    <button  class="btn btn-primary" type="submit">Create</button>
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial"/>
+    <script src="/js/Satellite/slider.js" defer></script>
+}

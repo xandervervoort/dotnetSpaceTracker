@@ -1,0 +1,12 @@
+### POST: add een nieuwe gebruiker
+POST https://localhost:7154/api/Manufacturers
+Content-Type: application/json
+
+{
+  "name": "SpaceX",
+  "owner": "Elon Musk",
+  "foundingDate": "2002-03-14T00:00:00Z",
+  "abbreviation": "SPX"
+}
+
+###

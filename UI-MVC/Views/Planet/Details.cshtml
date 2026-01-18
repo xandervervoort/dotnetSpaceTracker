@@ -1,0 +1,70 @@
+﻿@using SpaceSystem.BL.Domain
+@model NewObservationViewModel
+
+@{
+    ViewBag.Title =  "Planet Details";
+}
+
+<h2>Planet Details</h2>
+<dl class="row">
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Planet.Name</dd>
+    
+    <dt class="col-sm-3">Mass</dt>
+    <dd class="col-sm-9">@Model.Planet.Mass </dd>
+    
+    <dt class="col-sm-3">Discover Date</dt>
+    <dd class="col-sm-9">@Model.Planet.DiscoverDate.ToString("dd/MM/yyyy")</dd>
+    
+    <dt class="col-sm-3">Planet Type</dt>
+    <dd class="col-sm-9">@Model.Planet.PlanetType</dd>
+</dl>
+
+<h3>Satellites</h3>
+<table class="table table-hover">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Operation Status</th>
+        <th>Launch Date</th>
+        <th>Orbit Period</th>
+    </tr>
+    </thead>
+    <tbody id="PlanetDetailsTableBody"></tbody>
+</table>
+
+<h3>Add Satellite</h3>
+<form asp-controller="Planets" asp-action="AddObservation" method="post" id="SatelliteAddForm">
+    <div class="mb-3">
+        <label class="form-label" asp-for="SatelliteId"></label>
+        <select class="form-select" asp-for="SatelliteId" id="SatelliteSelect">
+            <option value="" selected disabled>Choose a satellite</option>
+        </select>
+        <span class="text-danger" asp-validation-for="SatelliteId"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="ObservationDate"></label>
+        <input asp-for="ObservationDate" type="date" class="form-control">
+        <span class="text-danger" asp-validation-for="ObservationDate"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Priority"></label>
+        <input class="form-control" asp-for="Priority" placeholder="Enter priority" 
+               step="1" type="number" min="1" max="5">
+        <span class="text-danger" asp-validation-for="Priority"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="ObservationType"></label>
+        <select class="form-select" asp-for="ObservationType" asp-items="Html.GetEnumSelectList<ObservationType>()">
+            <option value="" selected disabled>Choose a type</option>
+        </select>
+        <span class="text-danger" asp-validation-for="ObservationType"></span>
+    </div>
+    <button class="btn btn-primary" type="submit" id="CreateObservationBtn">Create</button>
+</form>
+
+@section Scripts
+{
+    <script src="/js/Planet/details.js" defer></script>
+    <partial name="_ValidationScriptsPartial"/>
+}
